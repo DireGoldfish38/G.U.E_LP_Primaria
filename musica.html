@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎥 Lista de MP4 + Reproductor + Eliminar</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #070a0f;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #00ffcc;
+      text-shadow: 0 0 12px #00ffcc;
+    }
+
+    /* BOTÓN A LAPTOP.HTML */
+    .btn-volver {
+      background: #00ffcc;
+      color: #000;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 15px;
+      box-shadow: 0 0 15px #00ffcc;
+      transition: 0.2s;
+    }
+    .btn-volver:hover {
+      background: #00e6b8;
+      box-shadow: 0 0 25px #00ffcc;
+    }
+
+    .main {
+      display: flex;
+      gap: 20px;
+      width: 95%;
+      max-width: 1100px;
+    }
+
+    /* LISTA */
+    .lista {
+      width: 35%;
+      background: #0d1117;
+      padding: 15px;
+      border-radius: 10px;
+      height: 550px;
+      overflow-y: auto;
+      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+    }
+
+    .item {
+      background: #111827;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .item:hover {
+      background: #1f2937;
+    }
+
+    .delete-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 5px;
+      font-size: 0.8em;
+      cursor: pointer;
+    }
+
+    /* REPRODUCTOR */
+    .player-box {
+      width: 65%;
+      background: #0d1117;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .subir-box {
+      margin-top: 20px;
+      background: #111827;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    input[type=file] {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid #222;
+      padding: 10px;
+      border-radius: 8px;
+      color: white;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>🎥 Reproductor con Lista de MP4</h1>
+
+  <!-- BOTÓN A OTRA PÁGINA -->
+  <a href="laptop.html" class="btn-volver">Volver al Menu</a>
+
+  <div class="main">
+
+    <!-- LISTA -->
+    <div class="lista" id="listaVideos"></div>
+
+    <!-- REPRODUCTOR -->
+    <div class="player-box">
+      <h2>Video seleccionado</h2>
+
+      <video id="player" controls>
+        <source id="playerSrc" src="educativoxo.mp4" type="video/mp4" />
+        Tu navegador no soporta video.
+      </video>
+
+      <div class="subir-box">
+        <h3>Agregar MP4</h3>
+        <input type="file" id="mp4File" accept="video/mp4" />
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const lista = document.getElementById("listaVideos");
+    const player = document.getElementById("player");
+    const playerSrc = document.getElementById("playerSrc");
+    const mp4Input = document.getElementById("mp4File");
+
+    // 6 VIDEOS FIJOS
+    const videosFijos = [
+      { name: "Información XO", 
+      url: "educativoxo.mp4", 
+      fixed: true },
+
+      { name: "CAN'T STOP THE FEELING!", 
+      url: "Justin Timberlake - CAN'T STOP THE FEELING! (from DreamWorks Animation's TROLLS) (Official Video) - justintimberlakeVEVO (360p, h264).mp4", 
+      fixed: true },
+
+      { name: "Happier", 
+      url: "Marshmello ft. Bastille - Happier (Official Music Video) - Marshmello (360p, h264).mp4", 
+      fixed: true },
+
+      { name: "Hymn For The Weekend", 
+      url: "Coldplay - Hymn For The Weekend (Official Video) - Coldplay (360p, h264).mp4", 
+      fixed: true },
+
+      { name: "High Hopes", 
+      url: "Panic! At The Disco - High Hopes (Official Video) - Panic! At The Disco (360p, h264).mp4", 
+      fixed: true },
+
+      { name: "Hymn For The Weekend", 
+      url: "Coldplay - Hymn For The Weekend (Official Video) - Coldplay (360p, h264).mp4", 
+      fixed: true },
+
+      { name: "High Hopes", 
+      url: "Panic! At The Disco - High Hopes (Official Video) - Panic! At The Disco (360p, h264).mp4", 
+      fixed: true },
+
+      { name: "Quien Será", 
+      url: "Kalimba - Quien Será - KalimbaVEVO (360p, h264).mp4", 
+      fixed: true }
+    ];
+
+    // MP4s del usuario desde localStorage
+    let videos = JSON.parse(localStorage.getItem("mp4List") || "[]");
+
+    function renderLista() {
+      lista.innerHTML = "";
+
+      videosFijos.forEach((video) => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        div.innerHTML = `
+          <span>${video.name}</span>
+          <small style="color:#00ffcc;">Fijo</small>
+        `;
+
+        div.onclick = () => cargarVideoFijo(video);
+        lista.appendChild(div);
+      });
+
+      videos.forEach((video, index) => {
+        const div = document.createElement("div");
+        div.className = "item";
+
+        div.innerHTML = `
+          <span>${video.name}</span>
+          <button class="delete-btn">X</button>
+        `;
+
+        div.children[0].onclick = () => cargarVideo(index);
+
+        div.children[1].onclick = (e) => {
+          e.stopPropagation();
+          eliminarVideo(index);
+        };
+
+        lista.appendChild(div);
+      });
+    }
+
+    function cargarVideoFijo(video) {
+      playerSrc.src = video.url;
+      player.load();
+      player.play();
+    }
+
+    function cargarVideo(i) {
+      playerSrc.src = videos[i].url;
+      player.load();
+      player.play();
+    }
+
+    function eliminarVideo(i) {
+      videos.splice(i, 1);
+      localStorage.setItem("mp4List", JSON.stringify(videos));
+      renderLista();
+    }
+
+    mp4Input.addEventListener("change", () => {
+      const file = mp4Input.files[0];
+      if (!file) return;
+
+      const url = URL.createObjectURL(file);
+
+      videos.push({ name: file.name, url });
+      localStorage.setItem("mp4List", JSON.stringify(videos));
+
+      renderLista();
+    });
+
+    renderLista();
+  </script>
+</body>
+</html>

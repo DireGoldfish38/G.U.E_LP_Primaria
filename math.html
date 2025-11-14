@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemáticas Rápidas</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #1a2980, #26d0ce);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 { margin-bottom: 20px; }
+
+    .pregunta {
+      font-size: 2em;
+      margin: 20px 0;
+    }
+
+    input {
+      font-size: 1.2em;
+      padding: 8px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      width: 100px;
+    }
+
+    button {
+      background: #4caf50;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1em;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #66bb6a; }
+
+    .info {
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #2196f3;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧮 Matemáticas Rápidas</h1>
+  <p>Responde correctamente antes de que acabe el tiempo ⏳</p>
+
+  <div class="pregunta"></div>
+  <input type="number" id="respuesta" placeholder="¿?">
+  <br>
+  <button onclick="verificar()">Responder</button>
+  <div class="info"></div>
+
+  <a href="juegos.html">⬅ Volver</a>
+
+  <script>
+    let num1, num2, operador, resultado;
+    let puntaje = 0;
+    let tiempo = 30;
+    const preguntaDiv = document.querySelector('.pregunta');
+    const infoDiv = document.querySelector('.info');
+    const respuesta = document.getElementById('respuesta');
+
+    function nuevaPregunta() {
+      const ops = ['+', '-', '×'];
+      operador = ops[Math.floor(Math.random() * ops.length)];
+      num1 = Math.floor(Math.random() * 10) + 1;
+      num2 = Math.floor(Math.random() * 10) + 1;
+      resultado = operador === '+' ? num1 + num2 :
+                  operador === '-' ? num1 - num2 :
+                  num1 * num2;
+      preguntaDiv.textContent = `${num1} ${operador} ${num2} = ?`;
+      respuesta.value = '';
+      respuesta.focus();
+    }
+
+    function verificar() {
+      if (parseInt(respuesta.value) === resultado) {
+        puntaje++;
+        infoDiv.textContent = `✅ Correcto | Puntaje: ${puntaje}`;
+      } else {
+        infoDiv.textContent = `❌ Incorrecto | Era: ${resultado}`;
+      }
+      nuevaPregunta();
+    }
+
+    function iniciarTiempo() {
+      const intervalo = setInterval(() => {
+        tiempo--;
+        if (tiempo <= 0) {
+          clearInterval(intervalo);
+          preguntaDiv.textContent = "⏰ Tiempo terminado";
+          infoDiv.textContent = `Tu puntaje final: ${puntaje}`;
+          respuesta.disabled = true;
+        } else {
+          document.title = `Tiempo: ${tiempo}s`;
+        }
+      }, 1000);
+    }
+
+    nuevaPregunta();
+    iniciarTiempo();
+  </script>
+</body>
+</html>

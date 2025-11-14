@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciencia</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-top: 30px;
+      letter-spacing: 1px;
+      animation: fadeInDown 1s ease;
+      color: #00d8ff;
+      text-shadow: 0 0 10px rgba(0, 216, 255, 0.7);
+    }
+
+    p {
+      max-width: 700px;
+      margin-bottom: 30px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .ciencia-info {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 800px;
+      box-shadow: 0 0 20px rgba(0, 216, 255, 0.3);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .ciencia-info h2 {
+      color: #00d8ff;
+      margin-bottom: 10px;
+    }
+
+    .ciencia-info p {
+      color: #e0f7ff;
+      font-size: 1.05em;
+      margin-bottom: 15px;
+    }
+
+    a.volver {
+      margin-top: 30px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(0, 216, 255, 0.2);
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0, 216, 255, 0.3);
+      animation: fadeIn 1.5s ease;
+    }
+
+    a.volver:hover {
+      background: #00d8ff;
+      color: #0f2027;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+</head>
+<body>
+  <h1>🔬 Ciencia</h1>
+  <p>Bienvenido a la sección de <strong>Ciencia</strong>. 🌎 Aquí puedes explorar el fascinante mundo del conocimiento, los descubrimientos y los avances que cambian nuestra forma de ver el universo.</p>
+
+  <div class="ciencia-info">
+    <h2>💡 ¿Qué encontrarás aquí?</h2>
+    <p>Podrás aprender sobre física, química, biología, astronomía y mucho más. Cada tema te ayudará a entender cómo funciona el mundo que te rodea.</p>
+
+    <h2>🌌 Exploración y curiosidad</h2>
+    <p>Desde los átomos más pequeños hasta las galaxias más lejanas, la ciencia busca respuestas a las grandes preguntas del universo.</p>
+
+    <h2>🧠 ¿Por qué es importante?</h2>
+    <p>La ciencia impulsa la innovación, mejora nuestra vida diaria y nos enseña a pensar críticamente. Cada descubrimiento abre una nueva puerta al futuro. 🚀</p>
+  </div>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

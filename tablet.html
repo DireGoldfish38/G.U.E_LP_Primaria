@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablet</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: #0f0f1a;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    .content {
+      flex: 3;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .content h2 {
+      margin-top: 2rem;
+      border-bottom: 2px solid #444;
+      padding-bottom: 0.5rem;
+      color: #7aa2f7;
+    }
+
+    .content ul {
+      margin-left: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .sidebar {
+      flex: 1;
+      background: #1a1a2e;
+      padding: 1rem;
+      border-left: 2px solid #2d2f4a;
+      max-width: 320px;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      color: #7aa2f7;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar img {
+      display: block;
+      margin: auto;
+      max-width: 200px;
+    }
+
+    .sidebar table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .sidebar td {
+      border: 1px solid #333;
+      padding: 6px;
+    }
+
+    /* 🔵 Botón moderno */
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #1e90ff, #7aa2f7);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 15px rgba(122, 162, 247, 0.5);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .back-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+      transition: all 0.6s ease;
+    }
+
+    .back-btn:hover::before {
+      left: 100%;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(122, 162, 247, 0.7);
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Tablet</h1>
+    <p>
+      Una <b>tablet</b> es un dispositivo portátil con pantalla táctil que combina las 
+      funcionalidades de una computadora y un smartphone. Se caracteriza por su ligereza 
+      y facilidad de uso en ámbitos educativos, de entretenimiento y laborales.
+    </p>
+
+    <h2>Componentes principales</h2>
+    <ul>
+      <li><b>Pantalla táctil:</b> interfaz principal para interactuar.</li>
+      <li><b>Batería:</b> recargable y de larga duración.</li>
+      <li><b>Placa base:</b> integra procesador, memoria y almacenamiento.</li>
+      <li><b>Altavoces y micrófono:</b> para sonido y videollamadas.</li>
+      <li><b>Cámara frontal y trasera:</b> para fotos y grabación.</li>
+    </ul>
+
+    <h2>Aplicaciones comunes</h2>
+    <ul>
+      <li>Lectura de libros y revistas digitales.</li>
+      <li>Clases virtuales y apps educativas.</li>
+      <li>Juegos y entretenimiento multimedia.</li>
+      <li>Videollamadas y redes sociales.</li>
+    </ul>
+
+    <!-- 🔵 Botón "Volver al inicio" -->
+    <a href="index.html" class="back-btn">⬅ Volver al inicio</a>
+  </div>
+
+  <aside class="sidebar">
+    <h3>Ficha Técnica</h3>
+    <img src="tablet.png" alt="Tablet">
+    <table>
+      <tr><td><b>Pantalla</b></td><td>10.1” táctil</td></tr>
+      <tr><td><b>CPU</b></td><td>Quad-Core ARM</td></tr>
+      <tr><td><b>RAM</b></td><td>2 GB – 6 GB</td></tr>
+      <tr><td><b>Almacenamiento</b></td><td>32 GB – 256 GB</td></tr>
+      <tr><td><b>Sistema</b></td><td>Android / iOS</td></tr>
+      <tr><td><b>Conectividad</b></td><td>Wi-Fi, Bluetooth</td></tr>
+    </table>
+  </aside>
+  
+<footer style="
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    padding: 20px 0;
+    text-align: center;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+">
+    <a href="index.html" class="volver">⬅ Volver al inicio</a>
+
+    <p style="margin: 5px 0;">Creado por 
+        <a href="https://github.com/DireGoldfish38" target="_blank" 
+           style="color: #7ff272; text-decoration: none;">
+           DireGoldfish38
+        </a>
+    </p>
+
+    <img src="senati-logo.png" alt="SENATI Logo" 
+        style="width: 90px; height: auto; margin: 5px auto; display: block;">
+
+    <p style="margin: 5px 0;">© 2025 SENATI Project</p>
+</footer>
+
+
+</body>
+</html>

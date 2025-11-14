@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cámara</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease;
+    }
+
+    video {
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      width: 320px;
+      height: 240px;
+      margin-bottom: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      animation: fadeInUp 1s ease;
+      object-fit: cover;
+    }
+
+    button {
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      color: #fff;
+      font-size: 1em;
+      border-radius: 25px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #fff;
+      color: #ff7eb3;
+      transform: scale(1.05);
+    }
+
+    a.volver {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.15);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      margin-top: 25px;
+    }
+
+    a.volver:hover {
+      background: #fff;
+      color: #ff7eb3;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>📸 Cámara</h1>
+  <p>
+    Bienvenido a la sección de <strong>Cámara</strong>.<br>
+    Puedes tomar fotos o grabar videos que se guardarán automáticamente.
+  </p>
+
+  <video id="camara" autoplay playsinline></video>
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <div>
+    <button id="encender">Encender cámara</button>
+    <button id="tomarFoto">Tomar foto</button>
+    <button id="grabar">🎥 Grabar video</button>
+    <button id="detener" disabled>⏹️ Detener grabación</button>
+    <button id="apagar">Apagar cámara</button>
+  </div>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+
+  <script>
+    const video = document.getElementById('camara');
+    const encenderBtn = document.getElementById('encender');
+    const apagarBtn = document.getElementById('apagar');
+    const tomarFotoBtn = document.getElementById('tomarFoto');
+    const grabarBtn = document.getElementById('grabar');
+    const detenerBtn = document.getElementById('detener');
+    const canvas = document.getElementById('canvas');
+
+    let stream = null;
+    let mediaRecorder;
+    let chunks = [];
+
+    // Encender cámara
+    encenderBtn.addEventListener('click', async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        video.srcObject = stream;
+      } catch (error) {
+        alert('No se pudo acceder a la cámara. Verifica los permisos.');
+        console.error(error);
+      }
+    });
+
+    // Apagar cámara
+    apagarBtn.addEventListener('click', () => {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+      }
+    });
+
+    // Tomar foto
+    tomarFotoBtn.addEventListener('click', () => {
+      if (!stream) {
+        alert('Primero enciende la cámara 📷');
+        return;
+      }
+
+      const context = canvas.getContext('2d');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const foto = canvas.toDataURL('image/png');
+      let fotosGuardadas = JSON.parse(localStorage.getItem('fotos')) || [];
+      fotosGuardadas.push(foto);
+      localStorage.setItem('fotos', JSON.stringify(fotosGuardadas));
+
+      alert('✅ Foto guardada. Puedes verla en la sección "Fotos".');
+    });
+
+    // Grabar video
+    grabarBtn.addEventListener('click', () => {
+      if (!stream) {
+        alert('Primero enciende la cámara 🎥');
+        return;
+      }
+
+      chunks = [];
+      mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+      mediaRecorder.ondataavailable = e => chunks.push(e.data);
+
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const reader = new FileReader();
+
+        reader.onloadend = () => {
+          let videosGuardados = JSON.parse(localStorage.getItem('videos')) || [];
+          videosGuardados.push(reader.result);
+          localStorage.setItem('videos', JSON.stringify(videosGuardados));
+          alert('🎬 Video guardado correctamente.');
+
+          // 🔁 Redirigir automáticamente a video.html
+          window.location.href = "video.html";
+        };
+
+        reader.readAsDataURL(blob);
+      };
+
+      mediaRecorder.start();
+      grabarBtn.disabled = true;
+      detenerBtn.disabled = false;
+      alert('🔴 Grabando video...');
+    });
+
+    // Detener grabación
+    detenerBtn.addEventListener('click', () => {
+      mediaRecorder.stop();
+      grabarBtn.disabled = false;
+      detenerBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🗺️ Mapa</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      margin-bottom: 10px;
+      color: #00e6a8;
+      text-shadow: 0 0 10px #00e6a8;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      color: #cfd8dc;
+    }
+
+    #map {
+      height: 60vh;
+      width: 90%;
+      max-width: 800px;
+      margin: 20px auto;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 18px;
+      background: #00e6a8;
+      color: #000;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s;
+      box-shadow: 0 0 10px #00e6a8;
+    }
+
+    .volver:hover {
+      background: #1affc9;
+      box-shadow: 0 0 20px #00e6a8;
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 0.9em;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗺️ Mapa</h1>
+  <p>Bienvenido a la sección de <strong>Mapa</strong>. Aquí puedes explorar diferentes ubicaciones e interactuar con el mapa.</p>
+
+  <div id="map"></div>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+
+  <footer>Usando mapas de OpenStreetMap 🌎</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Crear el mapa centrado en Perú 🇵🇪
+    const map = L.map('map').setView([-9.19, -75.0152], 5);
+
+    // Cargar las capas del mapa
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Marcador de ejemplo
+    const marcador = L.marker([-12.0464, -77.0428]).addTo(map);
+    marcador.bindPopup('<b>📍 Lima, Perú</b><br>Capital del país.').openPopup();
+  </script>
+</body>
+</html>

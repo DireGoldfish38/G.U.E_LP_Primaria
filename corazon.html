@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corazón</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #32002f, #1a0019, #000);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.6em;
+      margin-top: 30px;
+      letter-spacing: 1px;
+      animation: fadeInDown 1s ease;
+      color: #ff4f8b;
+      text-shadow: 0 0 15px rgba(255, 79, 139, 0.8);
+    }
+
+    p {
+      max-width: 700px;
+      margin-bottom: 30px;
+      font-size: 1.2em;
+      line-height: 1.6;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .corazon-info {
+      background: rgba(255, 79, 139, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      max-width: 800px;
+      box-shadow: 0 0 25px rgba(255, 79, 139, 0.4);
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .corazon-info h2 {
+      color: #ff4f8b;
+      margin-bottom: 10px;
+    }
+
+    .corazon-info p {
+      color: #ffe4ec;
+      font-size: 1.05em;
+      margin-bottom: 15px;
+    }
+
+    a.volver {
+      margin-top: 30px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 79, 139, 0.3);
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 79, 139, 0.4);
+      animation: fadeIn 1.5s ease;
+    }
+
+    a.volver:hover {
+      background: #ff4f8b;
+      color: #1a0019;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Corazón</h1>
+  <p>Bienvenido a la sección de <strong>Corazón</strong>. Aquí puedes acceder a tus emociones digitales, configuraciones personales y momentos que te inspiran. ❤️</p>
+
+  <div class="corazon-info">
+    <h2>💬 Tu espacio personal</h2>
+    <p>En esta sección puedes guardar pensamientos, mensajes especiales o recuerdos que te hagan sonreír. Es tu rincón emocional dentro del sistema.</p>
+
+    <h2>⚙️ Preferencias del alma</h2>
+    <p>Configura lo que te hace sentir bien: colores, sonidos, temas o frases que reflejen tu esencia.</p>
+
+    <h2>🌹 Un toque humano</h2>
+    <p>Porque incluso en un mundo digital, el corazón sigue siendo el mejor motor de conexión. 💫</p>
+  </div>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

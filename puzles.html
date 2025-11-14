@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧩 Puzles Interactivos 3.0</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.4);
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      color: #f0f0f0;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .contenedor {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      margin-bottom: 30px;
+      animation: aparecer 1s ease;
+    }
+
+    .boton {
+      background: #00bcd4;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      margin: 10px;
+      transition: all 0.3s ease;
+      width: 80%;
+      max-width: 250px;
+    }
+
+    .boton:hover {
+      background: #26c6da;
+      transform: scale(1.05);
+    }
+
+    .volver {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      background: #4caf50;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .volver:hover {
+      background: #66bb6a;
+      transform: scale(1.05);
+    }
+
+    #juego {
+      margin-top: 20px;
+    }
+
+    .nivel {
+      background: #2196f3;
+      margin: 8px;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .nivel:hover {
+      background: #42a5f5;
+      transform: scale(1.05);
+    }
+
+    .carta {
+      width: 60px;
+      height: 60px;
+      background: #ffffff22;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🧩 Puzles Interactivos 3.0</h1>
+  <p>Elige un juego y pon a prueba tu mente 🧠</p>
+
+  <div class="contenedor">
+    <button class="boton" onclick="niveles('adivinanza')">🧠 Adivinanza Lógica</button>
+    <button class="boton" onclick="niveles('memoria')">🧩 Juego de Memoria</button>
+    <button class="boton" onclick="niveles('secuencia')">🔢 Secuencia Numérica</button>
+    <button class="boton" onclick="niveles('palabraOculta')">🔤 Palabra Oculta</button>
+    <button class="boton" onclick="niveles('sumaRapida')">➕ Suma Rápida</button>
+    <button class="boton" onclick="niveles('numeroSecreto')">🎯 Número Secreto</button>
+    <button class="boton" onclick="niveles('colores')">🎨 Ordena los Colores</button>
+  </div>
+
+  <div id="juego"></div>
+
+
+  <script>
+    const juegoDiv = document.getElementById('juego');
+
+    // Pantalla de selección de nivel
+    function niveles(tipo) {
+      juegoDiv.innerHTML = `
+        <h2>Selecciona un nivel de dificultad</h2>
+        <div>
+          <span class="nivel" onclick="${tipo}('facil')">😄 Fácil</span>
+          <span class="nivel" onclick="${tipo}('medio')">🤔 Medio</span>
+          <span class="nivel" onclick="${tipo}('dificil')">😵 Difícil</span>
+        </div>
+      `;
+    }
+
+    // 🧠 ADIVINANZAS
+    function adivinanza(nivel) {
+      let pregunta, respuesta;
+      if (nivel === "facil") {
+        pregunta = "Cuanto más quitas, más grande se hace. ¿Qué es?";
+        respuesta = ["hoyo", "agujero"];
+      } else if (nivel === "medio") {
+        pregunta = "Vuelo sin alas, lloro sin ojos. ¿Qué soy?";
+        respuesta = ["nube"];
+      } else {
+        pregunta = "Si me nombras, desaparezco. ¿Qué soy?";
+        respuesta = ["silencio"];
+      }
+
+      juegoDiv.innerHTML = `
+        <h2>🧠 Adivinanza (${nivel.toUpperCase()})</h2>
+        <p>${pregunta}</p>
+        <input id="resp" placeholder="Tu respuesta..." style="padding:8px;border-radius:8px;text-align:center;">
+        <br><button class="boton" onclick="verificarAdivinanza(${JSON.stringify(respuesta)})">Responder</button>
+      `;
+    }
+
+    function verificarAdivinanza(respuestas) {
+      const r = document.getElementById('resp').value.toLowerCase().trim();
+      if (respuestas.some(ans => r.includes(ans))) {
+        juegoDiv.innerHTML = "<h3>🎉 ¡Correcto! 🥳</h3>";
+      } else {
+        alert("❌ No es correcto... ¡Intenta otra vez!");
+      }
+    }
+
+    // 🧩 MEMORIA
+    function memoria(nivel) {
+      let emojis;
+      if (nivel === "facil") emojis = ['🍎','🍎','🐶','🐶','🎮','🎮','🌙','🌙'];
+      if (nivel === "medio") emojis = ['🍎','🍎','🐶','🐶','🎮','🎮','🌙','🌙','💎','💎','🔥','🔥'];
+      if (nivel === "dificil") emojis = ['🍎','🍎','🐶','🐶','🎮','🎮','🌙','🌙','💎','💎','🔥','🔥','⚡','⚡','🍀','🍀'];
+
+      const barajados = emojis.sort(() => 0.5 - Math.random());
+      const columnas = nivel === "dificil" ? 6 : nivel === "medio" ? 5 : 4;
+      juegoDiv.innerHTML = `
+        <h2>🧩 Memoria (${nivel.toUpperCase()})</h2>
+        <div class="grid" style="grid-template-columns:repeat(${columnas},60px)" id="grid"></div>
+      `;
+
+      const grid = document.getElementById('grid');
+      let seleccionadas = [];
+      let bloqueadas = [];
+
+      barajados.forEach(emoji => {
+        const carta = document.createElement('div');
+        carta.className = 'carta';
+        carta.dataset.valor = emoji;
+        carta.onclick = () => voltear(carta);
+        grid.appendChild(carta);
+      });
+
+      function voltear(carta) {
+        if (bloqueadas.includes(carta) || seleccionadas.includes(carta)) return;
+        carta.textContent = carta.dataset.valor;
+        seleccionadas.push(carta);
+
+        if (seleccionadas.length === 2) {
+          const [a, b] = seleccionadas;
+          if (a.dataset.valor === b.dataset.valor) {
+            bloqueadas.push(a, b);
+            seleccionadas = [];
+            if (bloqueadas.length === emojis.length) {
+              juegoDiv.innerHTML = "<h3>🎉 ¡Ganaste! Memoria perfecta 🧠✨</h3>";
+            }
+          } else {
+            setTimeout(() => {
+              a.textContent = '';
+              b.textContent = '';
+              seleccionadas = [];
+            }, 600);
+          }
+        }
+      }
+    }
+
+    // 🔢 SECUENCIA NUMÉRICA
+    function secuencia(nivel) {
+      let serie, respuesta;
+      if (nivel === "facil") {
+        serie = "2, 4, 8, 16, ...";
+        respuesta = "32";
+      } else if (nivel === "medio") {
+        serie = "1, 4, 9, 16, 25, ...";
+        respuesta = "36";
+      } else {
+        serie = "3, 6, 12, 24, 48, ...";
+        respuesta = "96";
+      }
+
+      juegoDiv.innerHTML = `
+        <h2>🔢 Secuencia (${nivel.toUpperCase()})</h2>
+        <p>Completa la serie: ${serie}</p>
+        <input id="num" placeholder="¿Qué sigue?" style="padding:8px;border-radius:8px;text-align:center;width:100px;">
+        <br><button class="boton" onclick="verificarSecuencia('${respuesta}')">Comprobar</button>
+      `;
+    }
+
+    function verificarSecuencia(resp) {
+      const valor = document.getElementById('num').value;
+      if (valor == resp) {
+        juegoDiv.innerHTML = "<h3>🎉 ¡Correcto! Excelente razonamiento 📈</h3>";
+      } else {
+        alert("❌ Incorrecto... revisa el patrón 😉");
+      }
+    }
+
+    // 🔤 PALABRA OCULTA
+    function palabraOculta(nivel) {
+      let palabras;
+      if (nivel === "facil") palabras = [{ palabra: "sol", pista: "Sale de día y calienta" }];
+      else if (nivel === "medio") palabras = [{ palabra: "luna", pista: "Brilla de noche" }];
+      else palabras = [{ palabra: "estrella", pista: "Brilla lejos en el cielo" }];
+
+      const { palabra, pista } = palabras[0];
+      let progreso = "_ ".repeat(palabra.length);
+      let intentos = 6;
+
+      juegoDiv.innerHTML = `
+        <h2>🔤 Palabra Oculta (${nivel.toUpperCase()})</h2>
+        <p><strong>Pista:</strong> ${pista}</p>
+        <p id="progreso">${progreso}</p>
+        <input id="letra" maxlength="1" placeholder="Letra" style="padding:8px;width:50px;text-align:center;">
+        <br><button class="boton" onclick="intentarLetra('${palabra}')">Probar</button>
+        <p>Intentos restantes: <span id="intentos">${intentos}</span></p>
+      `;
+
+      window.intentosRestantes = intentos;
+      window.palabraActual = palabra;
+      window.letrasAdivinadas = Array(palabra.length).fill("_");
+    }
+
+    function intentarLetra(palabra) {
+      const letra = document.getElementById('letra').value.toLowerCase();
+      const progreso = document.getElementById('progreso');
+      const intentos = document.getElementById('intentos');
+
+      let correcto = false;
+      palabra.split("").forEach((l, i) => {
+        if (l === letra) {
+          window.letrasAdivinadas[i] = letra;
+          correcto = true;
+        }
+      });
+
+      if (!correcto) window.intentosRestantes--;
+
+      progreso.textContent = window.letrasAdivinadas.join(" ");
+      intentos.textContent = window.intentosRestantes;
+
+      if (window.letrasAdivinadas.join("") === palabra) {
+        juegoDiv.innerHTML = "<h3>🎉 ¡Ganaste! Adivinaste la palabra 🏆</h3>";
+      } else if (window.intentosRestantes <= 0) {
+        juegoDiv.innerHTML = `<h3>😢 Perdiste. La palabra era <b>${palabra}</b>.</h3>`;
+      }
+    }
+
+    // ➕ SUMA RÁPIDA
+    function sumaRapida(nivel) {
+      const rango = nivel === "facil" ? 10 : nivel === "medio" ? 50 : 100;
+      const a = Math.floor(Math.random() * rango);
+      const b = Math.floor(Math.random() * rango);
+      const respuesta = a + b;
+
+      juegoDiv.innerHTML = `
+        <h2>➕ Suma Rápida (${nivel.toUpperCase()})</h2>
+        <p>¿Cuánto es ${a} + ${b}?</p>
+        <input id="resSuma" placeholder="Resultado" style="padding:8px;width:100px;text-align:center;">
+        <br><button class="boton" onclick="verificarSuma(${respuesta})">Comprobar</button>
+      `;
+    }
+
+    function verificarSuma(correcta) {
+      const valor = parseInt(document.getElementById('resSuma').value);
+      if (valor === correcta) {
+        juegoDiv.innerHTML = "<h3>🎉 ¡Correcto! 🧮</h3>";
+      } else {
+        alert("❌ Incorrecto. Intenta de nuevo.");
+      }
+    }
+
+    // 🎯 NÚMERO SECRETO
+    function numeroSecreto(nivel) {
+      const max = nivel === "facil" ? 10 : nivel === "medio" ? 50 : 100;
+      const secreto = Math.floor(Math.random() * max) + 1;
+      window.secreto = secreto;
+      window.intentos = 7;
+
+      juegoDiv.innerHTML = `
+        <h2>🎯 Número Secreto (${nivel.toUpperCase()})</h2>
+        <p>Adivina un número entre 1 y ${max}</p>
+        <input id="numSecreto" placeholder="Tu intento" style="padding:8px;width:100px;text-align:center;">
+        <br><button class="boton" onclick="verificarNumero(${max})">Intentar</button>
+        <p>Intentos restantes: <span id="intentosNum">${window.intentos}</span></p>
+      `;
+    }
+
+    function verificarNumero(max) {
+      const valor = parseInt(document.getElementById('numSecreto').value);
+      const intentosNum = document.getElementById('intentosNum');
+      window.intentos--;
+
+      if (valor === window.secreto) {
+        juegoDiv.innerHTML = `<h3>🎉 ¡Correcto! El número era ${window.secreto} 🔥</h3>`;
+      } else if (window.intentos <= 0) {
+        juegoDiv.innerHTML = `<h3>😢 Sin intentos. El número era ${window.secreto}.</h3>`;
+      } else {
+        alert(valor < window.secreto ? "📉 Demasiado bajo" : "📈 Demasiado alto");
+        intentosNum.textContent = window.intentos;
+      }
+    }
+
+    // 🎨 ORDENAR COLORES
+    function colores(nivel) {
+      const dificultad = nivel === "facil" ? 3 : nivel === "medio" ? 4 : 5;
+      const tonos = Array.from({ length: dificultad }, (_, i) => `hsl(200,50%,${30 + i * 15}%)`);
+      const desorden = tonos.sort(() => Math.random() - 0.5);
+
+      juegoDiv.innerHTML = `
+        <h2>🎨 Ordena los Colores (${nivel.toUpperCase()})</h2>
+        <p>Haz clic para ordenarlos del más claro al más oscuro</p>
+        <div id="coloresGrid" style="display:flex;gap:10px;justify-content:center;"></div>
+      `;
+
+      const grid = document.getElementById('coloresGrid');
+      desorden.forEach(color => {
+        const div = document.createElement('div');
+        div.style.background = color;
+        div.style.width = "60px";
+        div.style.height = "60px";
+        div.style.borderRadius = "8px";
+        div.onclick = () => moverColor(div);
+        grid.appendChild(div);
+      });
+
+      window.coloresActuales = desorden;
+      window.coloresCorrectos = tonos;
+    }
+
+    function moverColor(div) {
+      const grid = document.getElementById('coloresGrid');
+      grid.appendChild(div);
+      const actual = Array.from(grid.children).map(d => d.style.background);
+      if (JSON.stringify(actual) === JSON.stringify(window.coloresCorrectos)) {
+        juegoDiv.innerHTML = "<h3>🎉 ¡Perfecto! Orden correcto 🌈</h3>";
+      }
+    }
+  </script>
+    <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

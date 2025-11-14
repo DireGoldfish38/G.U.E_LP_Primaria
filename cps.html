@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clicks por Segundo</title>
+  
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 { margin-bottom: 20px; }
+
+    #zona {
+      width: 250px;
+      height: 250px;
+      margin: 30px auto;
+      background: #00bcd4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 20px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: 0.2s;
+      user-select: none;
+    }
+
+    #zona:active { transform: scale(0.95); }
+
+    #resultado {
+      font-size: 1.3em;
+      margin-top: 20px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4caf50;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    button:hover { background: #66bb6a; }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #2196f3;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🖱️ Test de Clicks</h1>
+  <p>Haz clic tantas veces como puedas en <strong>5 segundos</strong>.</p>
+
+  <div id="zona">Haz clic para comenzar</div>
+  <div id="resultado"></div>
+  <button onclick="reiniciar()">🔁 Reiniciar</button>
+
+  <a href="juegos.html">⬅ Volver</a>
+
+  <script>
+    const zona = document.getElementById('zona');
+    const resultado = document.getElementById('resultado');
+    let clics = 0;
+    let enJuego = false;
+    let tiempoRestante = 5;
+    let intervalo;
+
+    zona.addEventListener('click', () => {
+      if (!enJuego) {
+        iniciarJuego();
+      } else {
+        clics++;
+        zona.textContent = `${clics} clics`;
+      }
+    });
+
+    function iniciarJuego() {
+      clics = 0;
+      enJuego = true;
+      tiempoRestante = 5;
+      zona.textContent = '¡Dale clics!';
+      resultado.textContent = '';
+      intervalo = setInterval(() => {
+        tiempoRestante--;
+        if (tiempoRestante <= 0) {
+          clearInterval(intervalo);
+          finalizar();
+        }
+      }, 1000);
+    }
+
+    function finalizar() {
+      enJuego = false;
+      const cps = (clics / 5).toFixed(2);
+      zona.textContent = 'Fin 🕒';
+      resultado.textContent = `Hiciste ${clics} clics | CPS: ${cps}`;
+    }
+
+    function reiniciar() {
+      clearInterval(intervalo);
+      clics = 0;
+      enJuego = false;
+      zona.textContent = 'Haz clic para comenzar';
+      resultado.textContent = '';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Computadora de Escritorio</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: #0f0f1a;
+      color: #f0f0f0;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+    }
+
+    .content {
+      flex: 3;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .content h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .content h2 {
+      margin-top: 2rem;
+      border-bottom: 2px solid #444;
+      padding-bottom: 0.5rem;
+      color: #7aa2f7;
+    }
+
+    .content ul {
+      margin-left: 1.5rem;
+      line-height: 1.6;
+    }
+
+    .sidebar {
+      flex: 1;
+      background: #1a1a2e;
+      padding: 1rem;
+      border-left: 2px solid #2d2f4a;
+      max-width: 320px;
+    }
+
+    .sidebar h3 {
+      text-align: center;
+      color: #7aa2f7;
+      margin-bottom: 1rem;
+    }
+
+    .sidebar img {
+      display: block;
+      margin: auto;
+      max-width: 200px;
+    }
+
+    .sidebar table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .sidebar td {
+      border: 1px solid #333;
+      padding: 6px;
+    }
+
+    /* 🔵 Botón mejorado */
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #1e90ff, #7aa2f7);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 15px rgba(122, 162, 247, 0.5);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .back-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+      transition: all 0.6s ease;
+    }
+
+    .back-btn:hover::before {
+      left: 100%;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(122, 162, 247, 0.7);
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="content">
+    <h1>Computadora de Escritorio</h1>
+    <p>
+      Una <b>computadora de escritorio</b> está diseñada para usarse en un lugar fijo y se 
+      caracteriza por su potencia, capacidad de expansión y versatilidad para tareas 
+      avanzadas como diseño, videojuegos y programación.
+    </p>
+
+    <h2>Componentes principales</h2>
+    <ul>
+      <li><b>Placa base:</b> conecta todos los componentes internos.</li>
+      <li><b>Procesador (CPU):</b> cerebro que ejecuta las instrucciones.</li>
+      <li><b>Memoria RAM:</b> permite trabajar con múltiples programas a la vez.</li>
+      <li><b>Disco duro / SSD:</b> almacenamiento de datos y sistema operativo.</li>
+      <li><b>Fuente de poder:</b> suministra electricidad a todo el sistema.</li>
+      <li><b>Tarjeta gráfica:</b> procesa gráficos, ideal para juegos y diseño.</li>
+    </ul>
+
+    <h2>Aplicaciones comunes</h2>
+    <ul>
+      <li>Videojuegos de alto rendimiento.</li>
+      <li>Edición de video y diseño gráfico.</li>
+      <li>Entornos de programación y desarrollo de software.</li>
+      <li>Ofimática, internet y comunicación.</li>
+    </ul>
+
+    <!-- 🔵 Botón "Volver al inicio" -->
+    <a href="index.html" class="back-btn">⬅ Volver al inicio</a>
+  </div>
+
+  <aside class="sidebar">
+    <h3>Ficha Técnica</h3>
+    <img src="desktop.png" alt="Computadora de Escritorio">
+    <table>
+      <tr><td><b>CPU</b></td><td>Intel / AMD multicore</td></tr>
+      <tr><td><b>RAM</b></td><td>8 GB – 64 GB</td></tr>
+      <tr><td><b>Almacenamiento</b></td><td>HDD / SSD</td></tr>
+      <tr><td><b>GPU</b></td><td>NVIDIA / AMD dedicadas</td></tr>
+      <tr><td><b>Sistema</b></td><td>Windows / Linux / macOS</td></tr>
+      <tr><td><b>Uso</b></td><td>Oficina, gaming, diseño, programación</td></tr>
+    </table>
+  </aside>
+
+<footer style="
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    padding: 20px 0;
+    text-align: center;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+">
+    <a href="index.html" class="volver">⬅ Volver al inicio</a>
+
+    <p style="margin: 5px 0;">Creado por 
+        <a href="https://github.com/DireGoldfish38" target="_blank" 
+           style="color: #7ff272; text-decoration: none;">
+           DireGoldfish38
+        </a>
+    </p>
+
+    <img src="senati-logo.png" alt="SENATI Logo" 
+        style="width: 90px; height: auto; margin: 5px auto; display: block;">
+
+    <p style="margin: 5px 0;">© 2025 SENATI Project</p>
+</footer>
+
+
+</body>
+</html>

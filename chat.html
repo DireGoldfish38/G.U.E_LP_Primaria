@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-top: 20px;
+      animation: fadeInDown 1s ease;
+    }
+    p {
+      max-width: 600px;
+      margin: 10px auto 30px;
+      font-size: 1.1em;
+      line-height: 1.6;
+      animation: fadeIn 1.2s ease;
+    }
+    .chat-preview {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 20px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      text-align: left;
+      animation: fadeInUp 1s ease;
+    }
+    .chat-preview p {
+      margin: 10px 0;
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 80%;
+      display: inline-block;
+      line-height: 1.4;
+      animation: popIn 0.4s ease;
+    }
+    .user {
+      background: #fff;
+      color: #333;
+      float: right;
+      border-bottom-right-radius: 5px;
+    }
+    .ia {
+      background: #4a8fff;
+      color: #fff;
+      float: left;
+      border-bottom-left-radius: 5px;
+    }
+    .clearfix {
+      clear: both;
+    }
+    a.volver {
+      margin-top: 25px;
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.15);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+      animation: fadeIn 1.4s ease;
+    }
+    a.volver:hover {
+      background: #fff;
+      color: #2575fc;
+      transform: scale(1.05);
+    }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <h1>💬 Chat</h1>
+  <p>
+    Bienvenido a la sección de <strong>Chat</strong>.  
+    Aquí podrás comunicarte con otros usuarios o con una inteligencia artificial.  
+    Puedes hacer preguntas, charlar, practicar conversaciones o simplemente divertirte.
+  </p>
+
+  <div class="chat-preview">
+  <p class="user">👤 Tú: Hola, ¿para qué sirve este chat?</p><div class="clearfix"></div>
+  <p class="ia">🤖 IA: ¡Hola! Este chat está diseñado para que puedas comunicarte con una inteligencia artificial como yo. 💬</p><div class="clearfix"></div>
+
+  <p class="user">👤 Tú: ¿Y qué cosas puedo preguntarte?</p><div class="clearfix"></div>
+  <p class="ia">🤖 IA: Puedes preguntarme casi cualquier cosa: temas de tecnología, ciencia, historia, cultura, o incluso pedirme ayuda con tus tareas. 📘💡</p><div class="clearfix"></div>
+
+  <p class="user">👤 Tú: ¿También puedes contar chistes o historias?</p><div class="clearfix"></div>
+  <p class="ia">🤖 IA: ¡Claro! 😄 Puedo contarte chistes, historias cortas o incluso inventar cuentos personalizados. ¡Solo pídelos!</p><div class="clearfix"></div>
+
+  <p class="user">👤 Tú: ¿Puedo pedirte que me enseñes algo?</p><div class="clearfix"></div>
+  <p class="ia">🤖 IA: Por supuesto. 📚 Si me dices qué quieres aprender, puedo explicártelo paso a paso, darte ejemplos y ejercicios.</p><div class="clearfix"></div>
+
+  <p class="user">👤 Tú: ¿Y si solo quiero hablar?</p><div class="clearfix"></div>
+  <p class="ia">🤖 IA: También puedo acompañarte para charlar, reflexionar o simplemente pasar el rato. 😊 A veces una buena conversación hace el día mejor.</p><div class="clearfix"></div>
+
+  <p class="user">👤 Tú: Suena genial 😎 ¿Qué debería probar primero?</p><div class="clearfix"></div>
+  <p class="ia">🤖 IA: Puedes empezar saludándome, pidiéndome un chiste o preguntando algo que te dé curiosidad. 🚀 ¡Estoy lista para hablar contigo!</p><div class="clearfix"></div>
+</div>
+
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

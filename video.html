@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎬 Videos</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      margin-bottom: 25px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 15px;
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .video-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-card video {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Botón de tres puntos */
+    .menu-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.5);
+      border: none;
+      color: #fff;
+      font-size: 1.4em;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    /* Menú desplegable */
+    .menu-opciones {
+      position: absolute;
+      top: 50px;
+      right: 10px;
+      background: rgba(20, 30, 48, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 5px 0;
+      width: 150px;
+      display: none;
+      flex-direction: column;
+      z-index: 3;
+    }
+
+    .menu-opciones button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 8px 10px;
+      text-align: left;
+      width: 100%;
+      font-size: 0.9em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .menu-opciones button:hover {
+      background: rgba(255, 0, 0, 0.6);
+    }
+
+    #borrarTodo {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    #borrarTodo:hover {
+      background: #fff;
+      color: #243b55;
+      transform: scale(1.05);
+    }
+
+    a.volver {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      margin-top: 25px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    }
+
+    a.volver:hover {
+      background: #fff;
+      color: #243b55;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎬 Videos</h1>
+  <p>Bienvenido a la sección de <strong>Videos</strong>. Aquí puedes reproducir, gestionar o eliminar tus grabaciones y clips favoritos.</p>
+
+  <div class="video-grid" id="videoGrid">
+    <!-- Videos base -->
+    <div class="video-card">
+      <button class="menu-btn" onclick="toggleMenu(0)">⋮</button>
+      <div class="menu-opciones" id="menu-0">
+        <button onclick="eliminarVideo(0)">🗑️ Eliminar video</button>
+      </div>
+      <video src="https://www.w3schools.com/html/mov_bbb.mp4" controls></video>
+      <h3>Video de muestra</h3>
+      <p>Un ejemplo de reproducción directa desde tu navegador.</p>
+    </div>
+
+    <div class="video-card">
+      <button class="menu-btn" onclick="toggleMenu(1)">⋮</button>
+      <div class="menu-opciones" id="menu-1">
+        <button onclick="eliminarVideo(1)">🗑️ Eliminar video</button>
+      </div>
+      <video src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" controls></video>
+      <h3>Naturaleza</h3>
+      <p>Explora paisajes y momentos relajantes.</p>
+    </div>
+
+    <div class="video-card">
+      <button class="menu-btn" onclick="toggleMenu(2)">⋮</button>
+      <div class="menu-opciones" id="menu-2">
+        <button onclick="eliminarVideo(2)">🗑️ Eliminar video</button>
+      </div>
+      <video src="https://www.w3schools.com/html/movie.mp4" controls></video>
+      <h3>Aventura</h3>
+      <p>Sumérgete en una historia llena de acción y emoción.</p>
+    </div>
+  </div>
+
+  <button id="borrarTodo">🗑️ Borrar todos los videos grabados</button>
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+
+  <script>
+    // Cargar videos desde localStorage
+    function mostrarVideos() {
+      const videoGrid = document.getElementById('videoGrid');
+      const videosGuardados = JSON.parse(localStorage.getItem('videos')) || [];
+
+      videosGuardados.forEach((videoData, index) => {
+        const id = index + 3; // continuar numeración después de los 3 fijos
+        const card = document.createElement('div');
+        card.className = 'video-card';
+        card.innerHTML = `
+          <button class="menu-btn" onclick="toggleMenu(${id})">⋮</button>
+          <div class="menu-opciones" id="menu-${id}">
+            <button onclick="eliminarVideo(${id}, true)">🗑️ Eliminar video</button>
+          </div>
+          <video src="${videoData}" controls></video>
+          <h3>🎥 Grabación ${index + 1}</h3>
+          <p>Video grabado desde tu cámara.</p>
+        `;
+        videoGrid.appendChild(card);
+      });
+    }
+
+    // Mostrar u ocultar menú de opciones
+    function toggleMenu(index) {
+      document.querySelectorAll('.menu-opciones').forEach(menu => {
+        if (menu.id !== `menu-${index}`) menu.style.display = 'none';
+      });
+      const menu = document.getElementById(`menu-${index}`);
+      menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    // Eliminar video específico
+    function eliminarVideo(index, guardado = false) {
+      if (confirm('¿Seguro que deseas eliminar este video?')) {
+        if (guardado) {
+          const videos = JSON.parse(localStorage.getItem('videos')) || [];
+          videos.splice(index - 3, 1);
+          localStorage.setItem('videos', JSON.stringify(videos));
+        }
+        document.getElementById(`menu-${index}`)?.closest('.video-card')?.remove();
+      }
+    }
+
+    // Borrar todos los videos grabados
+    document.getElementById('borrarTodo').addEventListener('click', () => {
+      if (confirm('¿Seguro que deseas eliminar TODOS los videos grabados?')) {
+        localStorage.removeItem('videos');
+        document.querySelectorAll('.video-card').forEach((card, i) => {
+          if (i >= 3) card.remove();
+        });
+      }
+    });
+
+    // Cierra los menús si se hace clic fuera
+    document.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('menu-btn')) {
+        document.querySelectorAll('.menu-opciones').forEach(menu => menu.style.display = 'none');
+      }
+    });
+
+    mostrarVideos();
+  </script>
+</body>
+</html>

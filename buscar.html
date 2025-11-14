@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscar</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease;
+    }
+
+    a.volver {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.15);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    a.volver:hover {
+      background: #fff;
+      color: #764ba2;
+      transform: scale(1.05);
+    }
+
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+      fill: #fff;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <svg class="icon" viewBox="0 0 24 24">
+    <path d="M10 2a8 8 0 105.29 14.71l4 4a1 1 0 001.42-1.42l-4-4A8 8 0 0010 2zm0 2a6 6 0 110 12A6 6 0 0110 4z"/>
+  </svg>
+
+  <h1>🔍 Buscar</h1>
+  <p>
+    Bienvenido a la sección de <strong>Buscar</strong>.<br>
+    Aquí puedes localizar tus notas, textos y documentos de forma rápida y sencilla.
+  </p>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

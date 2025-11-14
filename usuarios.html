@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuarios</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #3a6186, #89253e);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .usuarios-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 20px;
+    }
+
+    .usuario {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .usuario:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .usuario img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 3px solid rgba(255,255,255,0.4);
+    }
+
+    .usuario h3 {
+      margin: 5px 0;
+      font-size: 1.3em;
+    }
+
+    .usuario p {
+      font-size: 0.95em;
+      color: #eee;
+    }
+
+    a.volver {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.15);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      margin-top: 35px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    a.volver:hover {
+      background: #fff;
+      color: #89253e;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>👥 Usuarios</h1>
+  <p>Bienvenido a la sección de <strong>Usuarios</strong>. Aquí puedes gestionar perfiles, cambiar configuraciones y administrar cuentas.</p>
+
+  <div class="usuarios-container">
+    <div class="usuario">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077012.png" alt="Usuario 1">
+      <h3>Administrador</h3>
+      <p>Control total sobre las configuraciones y usuarios del sistema.</p>
+    </div>
+
+    <div class="usuario">
+      <img src="https://cdn-icons-png.flaticon.com/512/2922/2922506.png" alt="Usuario 2">
+      <h3>Invitado</h3>
+      <p>Acceso limitado, ideal para pruebas o visitas rápidas.</p>
+    </div>
+
+    <div class="usuario">
+      <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Usuario 3">
+      <h3>Editor</h3>
+      <p>Puede crear, modificar o eliminar contenido dentro de la app.</p>
+    </div>
+  </div>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

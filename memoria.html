@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧠 Juego de Memoria - Niveles</title>
+  
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1em;
+      margin-bottom: 15px;
+    }
+
+    .info {
+      margin: 10px 0;
+      font-size: 1.1em;
+    }
+
+    .tablero {
+      display: grid;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .carta {
+      background: #ffffff22;
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2em;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .carta:hover {
+      transform: scale(1.05);
+    }
+
+    .carta.revelada {
+      background: #fff;
+      color: #333;
+      cursor: default;
+    }
+
+    .ganaste {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #00ff9f;
+      font-weight: bold;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 25px;
+      background: #4caf50;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #43a047;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>🧩 Juego de Memoria</h1>
+  <p>Elige tu nivel de dificultad y demuestra tu memoria.</p>
+
+  <select id="nivel">
+    <option value="1">Nivel 1 - 🟢 Fácil</option>
+    <option value="2">Nivel 2 - 🟢 Fácil</option>
+    <option value="3">Nivel 3 - 🟢 Fácil</option>
+    <option value="4">Nivel 4 - 🟡 Normal</option>
+    <option value="5">Nivel 5 - 🟡 Normal</option>
+    <option value="6">Nivel 6 - 🟡 Normal</option>
+    <option value="7">Nivel 7 - 🔴 Difícil</option>
+    <option value="8">Nivel 8 - 🔴 Difícil</option>
+    <option value="9">Nivel 9 - ⚫ Extremo</option>
+    <option value="10">Nivel 10 - ⚫ Extremo</option>
+  </select>
+
+  <button onclick="iniciarJuego()">🎮 Iniciar</button>
+  <div class="info">
+    <p id="movimientos">Movimientos: 0</p>
+  </div>
+
+  <div class="tablero"></div>
+  <p id="ganaste" class="ganaste"></p>
+
+  <a href="juegos.html">⬅ Volver</a>
+
+  <script>
+    const tablero = document.querySelector('.tablero');
+    const movimientosTxt = document.getElementById('movimientos');
+    const mensajeGanaste = document.getElementById('ganaste');
+    const nivelSelect = document.getElementById('nivel');
+
+    const emojisBase = ['🍎','🎮','🐱','🚗','🌈','🎵','🍕','🐶','⚽','🦋','🎲','🎯','🚀','💎','🍩','🔥','🐸','🪐','🍓','🦄'];
+
+    let seleccionadas = [];
+    let bloqueadas = false;
+    let movimientos = 0;
+
+    function generarEmojis(nivel) {
+      let cantidad = Math.min(4 + nivel * 2, emojisBase.length);
+      let seleccion = emojisBase.slice(0, cantidad / 2);
+      return [...seleccion, ...seleccion].sort(() => Math.random() - 0.5);
+    }
+
+    function definirGrid(nivel) {
+      if (nivel <= 3) tablero.style.gridTemplateColumns = 'repeat(4, 80px)';
+      else if (nivel <= 6) tablero.style.gridTemplateColumns = 'repeat(5, 80px)';
+      else tablero.style.gridTemplateColumns = 'repeat(6, 80px)';
+    }
+
+    function iniciarJuego() {
+      const nivel = parseInt(nivelSelect.value);
+      tablero.innerHTML = '';
+      mensajeGanaste.textContent = '';
+      movimientos = 0;
+      movimientosTxt.textContent = "Movimientos: 0";
+
+      let emojis = generarEmojis(nivel);
+      definirGrid(nivel);
+
+      emojis.forEach(emoji => {
+        const carta = document.createElement('div');
+        carta.classList.add('carta');
+        carta.dataset.valor = emoji;
+        carta.addEventListener('click', () => {
+          if (bloqueadas || carta.classList.contains('revelada')) return;
+
+          carta.textContent = emoji;
+          carta.classList.add('revelada');
+          seleccionadas.push(carta);
+
+          if (seleccionadas.length === 2) {
+            bloqueadas = true;
+            movimientos++;
+            movimientosTxt.textContent = `Movimientos: ${movimientos}`;
+
+            setTimeout(() => {
+              if (seleccionadas[0].dataset.valor !== seleccionadas[1].dataset.valor) {
+                seleccionadas.forEach(c => {
+                  c.textContent = '';
+                  c.classList.remove('revelada');
+                });
+              }
+              seleccionadas = [];
+              bloqueadas = false;
+
+              if (document.querySelectorAll('.carta:not(.revelada)').length === 0) {
+                mensajeGanaste.textContent = "🎉 ¡Ganaste! Nivel completado 🎊";
+              }
+            }, 800);
+          }
+        });
+        tablero.appendChild(carta);
+      });
+    }
+  </script>
+</body>
+</html>

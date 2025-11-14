@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📰 Artículos</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #101820, #06080d);
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 2.3em;
+      margin-bottom: 10px;
+      color: #60a5fa;
+      text-shadow: 0 0 12px #3b82f6;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #d1d5db;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      line-height: 1.6;
+    }
+
+    .contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      justify-items: center;
+    }
+
+    .articulo {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 15px;
+      padding: 20px;
+      width: 90%;
+      max-width: 300px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
+      text-align: left;
+      display: block;
+    }
+
+    .articulo:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .articulo img {
+      width: 55px;
+      height: 55px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 8px #3b82f6);
+    }
+
+    .articulo h3 {
+      color: #3b82f6;
+      margin-bottom: 10px;
+    }
+
+    .volver {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #3b82f6;
+      color: #000;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 10px #3b82f6;
+      transition: all 0.25s ease;
+    }
+
+    .volver:hover {
+      background: #60a5fa;
+      box-shadow: 0 0 20px #3b82f6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📰 Artículos</h1>
+  <p>Explora artículos educativos, tecnológicos y de cultura general.</p>
+
+  <div class="contenedor">
+
+    <a class="articulo" href="articulo_internet.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png">
+      <h3>Historia del Internet</h3>
+      <p>Desde ARPANET hasta la red global moderna.</p>
+    </a>
+
+    <a class="articulo" href="articulo_ia.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png">
+      <h3>Introducción a la Inteligencia Artificial</h3>
+      <p>Qué es, cómo funciona y por qué es tan importante.</p>
+    </a>
+
+    <a class="articulo" href="articulo_clima.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/2991/2991231.png">
+      <h3>El Cambio Climático</h3>
+      <p>Impacto global y acciones para combatirlo.</p>
+    </a>
+
+    <a class="articulo" href="articulo_cpu.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/4149/4149673.png">
+      <h3>Cómo funciona un CPU</h3>
+      <p>Así procesa instrucciones tu computadora.</p>
+    </a>
+
+    <a class="articulo" href="articulo_ciencia.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/4359/4359963.png">
+      <h3>Ciencia para principiantes</h3>
+      <p>Conceptos básicos explicados de forma sencilla.</p>
+    </a>
+
+    <a class="articulo" href="articulo_espacio.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/4712/4712064.png">
+      <h3>Exploración espacial</h3>
+      <p>Misiones históricas y descubrimientos recientes.</p>
+    </a>
+
+    <a class="articulo" href="articulo_arte.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/3687/3687419.png">
+      <h3>Historia del Arte</h3>
+      <p>Las etapas más importantes del arte humano.</p>
+    </a>
+
+    <a class="articulo" href="articulo_tecnomovil.html">
+      <img src="https://cdn-icons-png.flaticon.com/512/3036/3036926.png">
+      <h3>El futuro de la tecnología móvil</h3>
+      <p>Innovaciones que cambiarán los smartphones.</p>
+    </a>
+
+  </div>
+
+  <a href="leer.html" class="volver">⬅ Volver</a>
+
+</body>
+</html>

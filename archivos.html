@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivos</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9966, #ff5e62);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-family: "Poppins", sans-serif;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      max-width: 600px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease;
+    }
+
+    a.volver {
+      text-decoration: none;
+      color: #fff;
+      background: rgba(255,255,255,0.15);
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    a.volver:hover {
+      background: #fff;
+      color: #ff5e62;
+      transform: scale(1.05);
+    }
+
+    .icon {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 15px;
+      fill: #fff;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <svg class="icon" viewBox="0 0 24 24">
+    <path d="M14 3H6a2 2 0 0 0-2 2v14h16V7a2 2 0 0 0-2-2h-4z" />
+  </svg>
+
+  <h1>📂 Archivos</h1>
+  <p>
+    Bienvenido a la sección de <strong>Archivos</strong>.  
+    Aquí puedes gestionar, organizar y visualizar tus documentos y carpetas guardadas.
+  </p>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+</body>
+</html>

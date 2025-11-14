@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔬 Laboratorio</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #0a0f1a, #04070c);
+      color: #e2f4ff;
+      text-align: center;
+      padding: 35px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2.6em;
+      margin-bottom: 12px;
+      color: #6ee7ff;
+      text-shadow: 0 0 12px #00eaff, 0 0 25px #008cff;
+      letter-spacing: 1px;
+    }
+
+    p.descripcion {
+      font-size: 1.2em;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #cceaff;
+      line-height: 1.75;
+    }
+
+    .contenedor {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .experimento {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(0, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 25px;
+      width: 90%;
+      max-width: 290px;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border 0.25s ease;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .experimento:hover {
+      transform: translateY(-6px);
+      border-color: #00eaff;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+    }
+
+    .experimento img {
+      width: 70px;
+      height: 70px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 8px #00eaff);
+    }
+
+    .experimento h3 {
+      color: #00eaff;
+      font-size: 1.4em;
+      margin-bottom: 10px;
+      text-shadow: 0 0 8px #00eaff;
+    }
+
+    .experimento p {
+      color: #bfe9ff;
+      font-size: 1em;
+    }
+
+    /* Botón volver */
+    .volver {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 12px 25px;
+      background: #00eaff;
+      color: #00141d;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      box-shadow: 0 0 15px #00eaff;
+      transition: all 0.25s ease;
+    }
+
+    .volver:hover {
+      background: #5efeff;
+      box-shadow: 0 0 25px #00eaff;
+      transform: translateY(-2px);
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>🔬 Laboratorio</h1>
+  <p class="descripcion">
+    Bienvenido al área de <strong>Laboratorio</strong>. Aquí podrás acceder a simulaciones interactivas,
+    experimentos virtuales y herramientas digitales diseñadas para explorar ciencia, física, química,
+    tecnología y mucho más.
+  </p>
+
+  <div class="contenedor">
+
+    <div class="experimento" onclick="window.location.href='reacciones.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/3097/3097005.png" alt="Reacciones">
+      <h3>Reacciones</h3>
+      <p>Mezcla sustancias virtuales y observa sus efectos.</p>
+    </div>
+
+    <div class="experimento" onclick="window.location.href='circuitos.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/2740/2740662.png" alt="Circuitos">
+      <h3>Circuitos</h3>
+      <p>Conecta resistencias, leds y más componentes electrónicos.</p>
+    </div>
+
+    <div class="experimento" onclick="window.location.href='fisica.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/2942/2942819.png" alt="Física">
+      <h3>Física</h3>
+      <p>Simula movimiento, energía, fuerzas y dinámica realista.</p>
+    </div>
+
+    <div class="experimento" onclick="window.location.href='digital.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/3800/3800512.png" alt="Digital">
+      <h3>Laboratorio Digital</h3>
+      <p>Programa, analiza sensores y experimenta con IA virtual.</p>
+    </div>
+
+  </div>
+
+  <a href="laptop.html" class="volver">⬅ Volver al menú</a>
+
+</body>
+</html>

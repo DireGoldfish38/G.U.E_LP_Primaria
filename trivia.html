@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❓ Trivia Multinivel</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #42275a, #734b6d);
+      color: white;
+      text-align: center;
+      padding: 30px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1em;
+      margin-bottom: 15px;
+    }
+
+    .pregunta {
+      font-size: 1.4em;
+      margin-bottom: 20px;
+    }
+
+    .opciones button {
+      display: block;
+      margin: 10px auto;
+      background: #ffffff22;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 80%;
+      transition: 0.3s;
+    }
+
+    .opciones button:hover { background: #ffffff44; }
+
+    .correcta {
+      background: #4caf50 !important;
+    }
+
+    .incorrecta {
+      background: #f44336 !important;
+    }
+
+    .resultado {
+      margin-top: 20px;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    .nivel {
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    .siguiente {
+      display: none;
+      margin-top: 15px;
+      padding: 8px 16px;
+      background: #2196f3;
+      color: white;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .siguiente:hover {
+      background: #1976d2;
+      transform: scale(1.05);
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background: #4caf50;
+      color: white;
+      border-radius: 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #43a047;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 Trivia Multinivel</h1>
+  <p>Selecciona tu nivel y pon a prueba tus conocimientos.</p>
+
+  <select id="nivel">
+    <option value="1">Nivel 1 - 🟢 Fácil</option>
+    <option value="2">Nivel 2 - 🟢 Fácil</option>
+    <option value="3">Nivel 3 - 🟡 Normal</option>
+    <option value="4">Nivel 4 - 🟡 Normal</option>
+    <option value="5">Nivel 5 - 🔴 Difícil</option>
+    <option value="6">Nivel 6 - 🔴 Difícil</option>
+    <option value="7">Nivel 7 - ⚫ Extremo</option>
+    <option value="8">Nivel 8 - ⚫ Extremo</option>
+    <option value="9">Nivel 9 - ⚫ Extremo</option>
+    <option value="10">Nivel 10 - 💀 Maestro</option>
+  </select>
+
+  <button onclick="iniciarTrivia()">🎮 Iniciar</button>
+
+  <div class="nivel"></div>
+  <div class="pregunta"></div>
+  <div class="opciones"></div>
+  <div class="resultado"></div>
+  <button class="siguiente" onclick="siguientePregunta()">➡ Siguiente</button>
+
+  <a href="juegos.html">⬅ Volver</a>
+
+  <script>
+    const preguntasBanco = [
+      { texto: "¿Cuál es el planeta más grande?", opciones: ["Tierra", "Marte", "Júpiter"], correcta: 2 },
+      { texto: "¿Cuántas patas tiene una araña?", opciones: ["6", "8", "10"], correcta: 1 },
+      { texto: "¿Quién pintó la Mona Lisa?", opciones: ["Van Gogh", "Da Vinci", "Picasso"], correcta: 1 },
+      { texto: "¿Cuál es el océano más grande del mundo?", opciones: ["Atlántico", "Pacífico", "Índico"], correcta: 1 },
+      { texto: "¿Qué gas respiramos principalmente?", opciones: ["Dióxido de carbono", "Nitrógeno", "Oxígeno"], correcta: 2 },
+      { texto: "¿Qué país tiene forma de bota?", opciones: ["Italia", "España", "Francia"], correcta: 0 },
+      { texto: "¿Cuántos huesos tiene el cuerpo humano?", opciones: ["206", "180", "300"], correcta: 0 },
+      { texto: "¿Quién descubrió América?", opciones: ["Colón", "Magallanes", "Newton"], correcta: 0 },
+      { texto: "¿Cuál es el metal más ligero?", opciones: ["Oro", "Litio", "Hierro"], correcta: 1 },
+      { texto: "¿Qué animal es el rey de la selva?", opciones: ["Tigre", "León", "Elefante"], correcta: 1 },
+      { texto: "¿Cuál es la capital de Japón?", opciones: ["Pekín", "Tokio", "Seúl"], correcta: 1 },
+      { texto: "¿Qué planeta es conocido como el planeta rojo?", opciones: ["Venus", "Marte", "Saturno"], correcta: 1 }
+    ];
+
+    let preguntas = [];
+    let indice = 0;
+    let puntaje = 0;
+
+    const preguntaDiv = document.querySelector('.pregunta');
+    const opcionesDiv = document.querySelector('.opciones');
+    const resultadoDiv = document.querySelector('.resultado');
+    const nivelTxt = document.querySelector('.nivel');
+    const btnSiguiente = document.querySelector('.siguiente');
+
+    function iniciarTrivia() {
+      const nivel = parseInt(document.getElementById('nivel').value);
+      puntaje = 0;
+      indice = 0;
+      resultadoDiv.textContent = '';
+      btnSiguiente.style.display = "none";
+
+      preguntas = preguntasBanco
+        .sort(() => Math.random() - 0.5)
+        .slice(0, Math.min(3 + nivel, preguntasBanco.length));
+
+      nivelTxt.textContent = `Nivel ${nivel} - Preguntas: ${preguntas.length}`;
+      mostrarPregunta();
+    }
+
+    function mostrarPregunta() {
+      const p = preguntas[indice];
+      preguntaDiv.textContent = p.texto;
+      opcionesDiv.innerHTML = '';
+      resultadoDiv.textContent = '';
+      btnSiguiente.style.display = "none";
+
+      p.opciones.forEach((op, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = op;
+        btn.onclick = () => verificar(i, btn);
+        opcionesDiv.appendChild(btn);
+      });
+    }
+
+    function verificar(i, btn) {
+      const correcta = preguntas[indice].correcta;
+      const botones = document.querySelectorAll('.opciones button');
+      botones.forEach(b => b.disabled = true);
+
+      if (i === correcta) {
+        btn.classList.add('correcta');
+        resultadoDiv.textContent = "✅ ¡Correcto!";
+        puntaje++;
+      } else {
+        btn.classList.add('incorrecta');
+        botones[correcta].classList.add('correcta');
+        resultadoDiv.textContent = "❌ Incorrecto";
+      }
+
+      btnSiguiente.style.display = "inline-block";
+    }
+
+    function siguientePregunta() {
+      indice++;
+      if (indice < preguntas.length) mostrarPregunta();
+      else {
+        preguntaDiv.textContent = "";
+        opcionesDiv.innerHTML = "";
+        nivelTxt.textContent = "";
+        btnSiguiente.style.display = "none";
+        resultadoDiv.textContent = `🎉 ¡Has completado la trivia! Puntaje final: ${puntaje}/${preguntas.length}`;
+      }
+    }
+  </script>
+</body>
+</html>

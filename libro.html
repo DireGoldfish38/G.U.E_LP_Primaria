@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>📚 Libros para Leer (version larga)</title>
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top, #101820, #06080d);
+      color: #fff;
+      padding: 28px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.3rem;
+      color: #a7f3d0;
+      text-shadow: 0 0 12px #10b981;
+      margin-bottom: 18px;
+    }
+    .libros-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      padding: 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(255,255,255,0.06);
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+      transition: transform .22s, box-shadow .22s;
+      cursor: pointer;
+      text-align: left;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(16,185,129,0.12); }
+    .card h3 { color: #10b981; margin: 6px 0 10px; }
+    .card p { color: #d1d5db; margin: 0; font-size: .98rem; line-height: 1.45; }
+    .volver {
+      display:inline-block;
+      margin-top:20px;
+      padding:10px 18px;
+      background:#10b981;
+      color:#000;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 0 10px #10b981;
+    }
+
+    /* modal */
+    .modal {
+      display:none;
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,0.82);
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:999;
+    }
+    .modal-content {
+      background:#071024;
+      width:100%;
+      max-width:880px;
+      border-radius:12px;
+      padding:18px;
+      max-height:88vh;
+      overflow:auto;
+      color:#eaf7ee;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .titulo-modal { font-size:1.4rem; color:#a7f3d0; margin:0; }
+    .close { cursor:pointer; color:#10b981; font-size:1.6rem; font-weight:700; }
+    .contenido { margin-top:12px; text-align:left; line-height:1.7; color:#d9eeda; font-size:1rem; }
+    .paginacion { display:flex; justify-content:center; gap:12px; margin-top:16px; align-items:center; flex-wrap:wrap; }
+    .paginacion button {
+      background:#10b981; color:#000; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:700;
+    }
+    .pagina-ind { color:#cfead6; font-weight:700; }
+    @media (max-width:720px){
+      .modal-content{ padding:14px; max-width: 95%; }
+      .card p { font-size:.95rem; }
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 Libros de Lectura (versión extendida)</h1>
+
+  <div class="libros-container">
+    <div class="card" onclick="openBook(1)">
+      <h3>📘 Cuento 1: El León y el Ratón (Ed. extendida)</h3>
+      <p>Lecciones sobre humildad, valentía y amistad. Ideal para 1°–6°.</p>
+    </div>
+
+    <div class="card" onclick="openBook(2)">
+      <h3>📗 Cuento 2: El Elefante y sus Amigos</h3>
+      <p>Un relato largo sobre cómo reconocer el valor y la verdadera amistad, contado con escenas y aprendizajes.</p>
+    </div>
+
+    <div class="card" onclick="openBook(3)">
+      <h3>📙 Cuento 3: El Patito Feo (Ed. ampliada)</h3>
+      <p>Historia completa sobre identidad, resiliencia y crecimiento con capítulos pensados para niños y docentes.</p>
+    </div>
+  </div>
+
+  <a href="leer.html" class="volver">⬅ Volver</a>
+
+  <!-- Modal lectura -->
+  <div class="modal" id="modal">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+      <div class="modal-header">
+        <h2 id="tituloModal" class="titulo-modal"></h2>
+        <div>
+          <span class="close" onclick="closeBook()" title="Cerrar">✕</span>
+        </div>
+      </div>
+
+      <div class="contenido" id="contenidoText"></div>
+
+      <div class="paginacion">
+        <button onclick="prevPage()">⬅ Anterior</button>
+        <span class="pagina-ind" id="paginaInd">Página 1 / 10</span>
+        <button onclick="nextPage()">Siguiente ➡</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/*
+  Libro.html: tres cuentos extendidos (10 páginas cada uno).
+  Páginas: arrays de strings. Modal con paginación previa/siguiente.
+*/
+
+let currentBook = null;
+let currentPage = 1;
+let bookPages = [];
+
+const books = {
+  1: {
+    title: "El León y el Ratón",
+    pages: [
+      // Page 1
+`En una parte amplia de la sabana, donde la hierba se mecía con el viento y el sol pintaba todo con tonos dorados, vivía Arkan, un león de melena espesa y ojos tranquilos. Aquella tarde, cansado de la caza, se recostó bajo el refugio de un baobab y cerró los párpados para dejar que el sueño lo cubriera. Cerca de allí, Lilo, un ratoncito hormigueante de curiosidad, buscaba semillas y migas para su familia. Sin querer, mientras corría entre las raíces y las hojas secas, tropezó con la pata del león; el gigantesco felino despertó sobresaltado y con un rugido que sacudió las hojas, atrapó al pequeño entre sus poderosas garras. El ratón, temblando y jadeante, suplicó por su vida con una voz tan fina como un hilo: “Por favor, no me hagas daño”. La voz del león se mezcló con la brisa y entonces, en sus profundos ojos, algo cambió: por un instante pensó en aquel pequeño y su fragilidad. Así comenzó una historia que muchos animales de la sabana recordarían por generaciones.`,
+
+      // Page 2
+`Arkan observó al ratoncito con curiosidad: Lilo, aunque diminuto, mostraba una mirada determinada que le sorprendió. “¿Cómo podrías ayudarme?” - preguntó el león en tono grave. Lilo, con voz quedita pero llena de esperanza, explicó que su madre le había enseñado a no hacer daño y a agradecer la bondad. El león, movido por un pensamiento pasajero de compasión, decidió soltarlo: “Vete y aléjate, pero recuerda que la sabana no siempre es amable”. Lilo corrió lejos sin mirar atrás, con el corazón latiendo a prisa; prometió en silencio que si alguna vez el león necesitaba ayuda, él haría todo lo posible por corresponder. En el reino salvaje, las promesas de los pequeños suelen parecer insignificantes, pero a veces guardan fuerza inesperada.`,
+
+      // Page 3
+`Durante varias lunas, la vida siguió su curso: Arkan gobernaba su territorio con firmeza, persiguiendo antílopes y caminando con orgullo, siempre respetado por los demás animales. Lilo y su familia recogían semillas en la hierba alta, compartiendo historias junto al viento. Una mañana que parecía igual que otra, Arkan cayó en una trampa: redes fuertes tendieron los cazadores para capturar a los majestuosos felinos. Al sentirse suspendido y sin poder moverse, el león rugió con desesperación; sus intentos por liberarse solo enredaban la red más alrededor de su cuerpo. El sonido llegó a los rincones de la sabana y algunas criaturas miraron, pero el miedo a los cazadores los mantuvo a distancia. Arkan, por primera vez, sintió la vulnerabilidad que las presas experimentan a diario.`,
+
+      // Page 4
+`Lilo, que aquel día había salido temprano a buscar frutos, oyó el rugido prolongado y reconocible: era la voz de Arkan. Aunque temía a los grandes y sus garras, recordó la misericordia que aquel león le había mostrado. “No puedo dejarlo así”, pensó. Corrió sin detenerse entre arbustos y termas hasta que, por fin, localizó la enorme red que lo mantenía prisionero. La vista del león inmóvil, que antes paseaba con tanta libertad, conmovió su pequeño corazón. Decidió actuar: trepó por una rama, saltó a la multitud de cuerdas y comenzó a roer con sus afilados dientecitos. Cada mordisco era un esfuerzo, pero la determinación lo sostenía.`,
+
+      // Page 5
+`Mientras Lilo trabajaba sin descanso, otros animales observaron la escena y se sorprendieron de su valor. Poco a poco, el ratón fue deshaciendo la red; su paciencia y constancia hicieron que las fibras se aflojaran. El día se volvió más claro y la brisa pareció alentar al pequeño héroe. Arkan contempló con humildad el sudor en el pelaje del ratoncito y comprendió que la fuerza del corazón no se mide por el tamaño. Con el último hilo cortado, la red cedió y el león cayó suavemente sobre la tierra, libre nuevamente. El silencio se rompió con un suspiro de alivio; el sol pareció brillar con mayor ternura.`,
+
+      // Page 6
+`Arkan bajó la mirada y le habló a Lilo con una nueva voz, más suave: “Pequeño amigo, has salvado mi vida. No puedo pagarte con comida ni con regalos, pero sí con gratitud y respeto”. Lilo, con sus ojos brillantes, respondió que había obrado con alegría porque la bondad del león le había tocado el corazón. Desde aquel día, se forjó una amistad que la sabana jamás imaginó: el rey de los felinos y el más diminuto de los roedores compartían historias, se cuidaban y, cuando alguno necesitaba ayuda, el otro acudía sin dudar. Los demás animales aprendieron que la colaboración entre diferentes podía dar frutos insospechados.`,
+
+      // Page 7
+`La fama de la amistad entre Arkan y Lilo se extendió y sirvió como ejemplo para los jóvenes de la sabana. Viejas rivalidades se atenuaron cuando se vio que incluso los más pequeños podían cambiar destinos. Los días de Arkan comenzaron a incluir pequeñas expediciones con su compañero, y Lilo organizaba misiones para traer frutos y confort a familias necesitadas. Fue así que la sabana se volvió más sólida, una comunidad en la que cada uno tenía un lugar y una responsabilidad. Arkan, por su parte, moderó su orgullo y enseñó a sus cachorros a respetar a todos, sin excepción.`,
+
+      // Page 8
+`Con el tiempo, llegaron estaciones de sequía y otros momentos difíciles; sin embargo, la red de apoyo creada por la amistad permitió que muchos superaran las adversidades. Lilo demostraba que la constancia y la valentía del corazón pueden abrir caminos; Arkan, que la fuerza sin humildad puede quedarse vacía. Juntos crearon refugios, compartieron fuentes de agua y defendieron a quienes no podían hacerlo por sí mismos. Aquella alianza improbable cambió el ánimo de la sabana y reforzó la idea de que nadie es insignificante cuando actúa con bondad.`,
+
+      // Page 9
+`Los años pasaron y la historia de la red rota se convirtió en leyenda. Los más viejos contaban con orgullo la historia del ratón que salvó al león y cómo, en consecuencia, la sabana mostró un nuevo rostro: menos miedo y más solidaridad. Los niños y cachorros crecían escuchando la lección, y en los juegos imitaban las escenas del pasado con risas y abrazos simulados. Arkan, ya mayor y sabio, caminaba más lento pero siempre con la mirada atenta; Lilo, ágil y feliz, llevaba consigo la certeza de que sus actos contaban.`,
+
+      // Page 10
+`La moraleja quedó grabada en el viento que recorre la sabana: la grandeza del corazón trasciende el tamaño del cuerpo. Desde entonces, cada criatura que pasa por la pradera recuerda que ayudar y agradecer son los hilos que tejen una comunidad segura y alegre. Así terminó la gran lección de Arkan y Lilo: la amistad verdadera nace de hechos, no de palabras. Y cuando los jóvenes escuchan la historia, comprenden que pueden cambiar su mundo con actos pequeños, sinceros y constantes.`
+    ]
+  },
+
+  2: {
+    title: "El Elefante y sus Amigos",
+    pages: [
+      // 10 pages long
+`Página 1: En los llanos del valle, vivía Baku, un elefante de piel rugosa y mirada dulce que deseaba encontrar amigos sinceros. A pesar de su tamaño y fuerza, Baku se sentía solo porque los demás animales lo evitaban por creer que su presencia los asustaba. El elefante no quería pelea ni imponerse, solo anhelaba juegos y compañía en las tardes. Cada mañana salía a recorrer la llanura buscando compañía, tocando con su trompa bellotas y frutas para repartirlas. Sin embargo, en el monte y la pradera los animales criticaban su aspecto; por eso, las reuniones y celebraciones se hacían sin él. Baku, lejos de enfurecerse, mantenía la esperanza de ser aceptado por sus cualidades, no juzgado por su tamaño.`,
+
+`Página 2: Un día apareció entre las sombras un grupo de jóvenes monos que jugaban en los árboles; al verlo, se asustaron y saltaron de rama en rama, sin atreverse a quedarse. Baku se detuvo y con ternura explicó que solo quería acompañarlos. Los monos, curiosos, regresaron pero mantuvieron distancia. Entonces ocurrió que una gran tormenta cayó sobre el valle: ramas caían, corrientes cruzaban el suelo y varios animales pequeños quedaron en peligro. Los monos vieron que Baku, con su trompa y fortaleza, podía remover troncos y ayudar a que el agua no arrastrara a quienes estaban cerca. Con humildad, el elefante comenzó a trabajar y las pequeñas criaturas se sorprendieron al descubrir su enorme corazón.`,
+
+`Página 3: Tras la tormenta, los animales entendieron que el valor no siempre tiene que ver con furia o agresividad; a veces es la calma y la disposición a ayudar lo que define a un buen amigo. Los conejos, aves y monos comenzaron a acercarse para agradecer a Baku. El elefante compartió alimentos y ofreció su gran lomo como refugio para los pichones cuando la lluvia volvía a amenazar. Poco a poco, las reuniones se volvieron mixtas: todos aportaban algo y nadie se sentía excluido. La llanura cobró un nuevo ritmo de solidaridad, en la que cada quien aportaba según sus talentos y posibilidades.`,
+
+`Página 4: Con la llegada del verano, el valle sufrió una época de sequía; la fuente principal secó su curso y la preocupación creció entre todas las familias. Los ancianos animales comentaban que solo quien conociera el camino a una antigua poza podría salvarlos, pero aquel lugar quedaba lejos y cruzarlo era peligroso. Baku, conocedor de los senderos por sus viajes y memoria, ofreció llevar a quienes lo necesitaran para encontrar la poza. Sus patas firmes abrían camino a través del barro, y su trompa encontraba indicios de agua en la tierra. Los animales que dudaban ahora veían en él una guía invaluable.`,
+
+`Página 5: El viaje fue largo y exigente; algunos se cansaron y quisieron darse por vencidos, pero Baku alentó con paciencia y cuentos que los hacían reír. Durante las noches compartían historias alrededor del fuego y cada cual recordaba un gesto amable recibido. Cuando por fin hallaron la poza, la alegría fue inmensa: los más pequeños brincaban, los mayores bebían agradecidos y la música de la pradera se oyó lejos. Baku, sin buscar reconocimiento, sonrió y sintió que su objetivo de encontrar amigos verdaderos se cumplía. Al verle así, los animales comprendieron que un amigo nace de la constancia, la humildad y el servicio.`,
+
+`Página 6: La fama de aquel grupo solidario llegó a otros valles, y pronto llegaron animales que necesitaban consejo o ayuda. Baku se convirtió en líder sin buscarlo: su presencia calmaba peleas, su experiencia orientaba a los jóvenes y su bondad motivaba a cada uno a dar lo mejor. Los juegos cambian: ya no eran exclusiones, sino invitar a todos a correr y compartir frutas. Así, la pradera pasó de ser un lugar de miedo a un sitio de encuentros donde la diversidad era celebrada. Los viejos prejuicios se fueron rompiendo como hojas secas que ceden ante la lluvia.`,
+
+`Página 7: Un día, la pradera se vio amenazada por un gran incendio que corría impulsado por el viento seco. Muchos animales corrieron despavoridos; la confusión reinaba. En ese momento, la coordinación del grupo, la experiencia de Baku y la colaboración de todos hicieron la diferencia: formando filas, trasladaron crías y pichones hacia sitios seguros, apagaron pequeñas llamas con ramas y tierra y guiaron a los que perdieron el rumbo. La valentía colectiva salvó muchas vidas. Al final, la comunidad quedó más unida y con renovada gratitud por la labor de cada miembro, especialmente por el elefante que había mostrado su coraje y liderazgo cuando más se le necesitaba.`,
+
+`Página 8: Con el tiempo, los jóvenes de la pradera organizaron una escuela donde grandes enseñaban a pequeños: los conejos enseñaban rapidez, los monos enseñaban equilibrio y Baku hablaba sobre paciencia, memoria y responsabilidad. El elefante explicaba cómo las decisiones pensadas, la escucha y la cooperación eran herramientas para construir una vida en armonía. Los habitantes comenzaron a resolver sus problemas en asambleas, respetando opiniones y tomando acuerdos. Se veía cómo el respeto por las diferencias producía mejores soluciones; los conflictos se resolvían con diálogo y creatividad.`,
+
+`Página 9: Las historias de la pradera inspiraron a otras comunidades, y pronto hubo intercambios de visitas donde los animales aprendían unos de otros. Baku, en su vejez, veía con orgullo cómo su deseo de amistad había producido cambios profundos: se reían juntos, ayudaban en la cosecha y disfrutaban de músicas y bailes al caer la tarde. Había también momentos de reflexión, porque mantener la armonía pedía trabajo diario, ejemplo y compromiso. Aun así, la pradera nunca volvió a la soledad de antes; se convirtió en un lugar donde la diferencia era fortaleza y la colaboración, un hábito.`,
+
+`Página 10: Finalmente, al mirar el horizonte dorado, Baku comprendió que la felicidad no venía de ser el más grande, sino de saber que su fuerza servía para cuidar. Su legado quedó en los niños que crecieron aprendiendo a ayudar y en los ancianos que valoraban la escucha. La moraleja de la historia se transmitió: la verdadera amistad y el respeto por la diversidad pueden construir comunidades justas y fuertes. Y así concluye el relato del elefante y sus amigos, una lección duradera sobre la humildad, el liderazgo y la importancia de trabajar juntos.`
+
+    ]
+  },
+
+  3: {
+    title: "El Patito Feo",
+    pages: [
+      // 10 long pages
+`Página 1: En la granja de la colina, cuando el sol aún dormía entre nubes pálidas, nacieron varios patitos que piaron con fuerza buscando calor. Entre ellos, uno destacó por su plumaje distinto: más grande, con plumas grises y un porte tímido que lo hacía parecer diferente. Los demás patitos no entendían por qué aquel pequeño no era igual, y algunos de los animales de la granja lo señalaron con risas y gestos. El patito, herido por los comentarios, comenzó a sentirse aislado y pasó horas observando su reflejo en los charcos, preguntándose por qué era distinto. Sus padres lo cuidaban con ternura, pero la presión de la manada le hacía dudar de sí mismo. Así se inicia una travesía de búsqueda y transformación.`,
+
+`Página 2: Cansado del rechazo, el patito decidió alejarse una mañana gris y emprendió un viaje lejos de la granja. Caminó por praderas, atravesó bosques donde los árboles susurraban historias y conoció a animales que no siempre le ofrecían hospitalidad. Fue rechazado en muchos corrales y corrales, y la soledad lo acompañó en largas caminatas. A pesar del frío y el hambre, halló pequeños refugios: debajo de techos rotos, entre juncos junto a riachuelos y en ocasiones en la compañía de aves migratorias. Cada encuentro le enseñaba algo: sobre resistencia, sobre la importancia de la paciencia, y sobre la capacidad de encontrar belleza en la propia diferencia.`,
+
+`Página 3: En el transcurso de su viaje, el patito enfrentó pruebas que lo hicieron crecer. Aprendió a buscar alimento en sitios donde no lo había intentado antes y descubrió que su voz, antes motivo de burlas, podía llamar a amigos inesperados. Conoció a una anciana urraca que le habló de los ciclos de la vida; con ella aprendió que cada ser tiene su tiempo para florecer. Aunque las noches eran frías y las dudas persistían, el pequeño continuaba, impulsado por el sueño de encontrar un lugar donde se sintiera aceptado. Sus piernas, al principio torpes, se hicieron más firmes, y su ánimo, más decidido.`,
+
+`Página 4: El invierno llegó con su manto blanco y el patito tuvo que enfrentar tormentas; en un lago helado, se defendió de corrientes y se guió por su intuición para hallar seguridad. Allí compartió lecho con aves que lo observaron con recelo, pero también con curiosidad. Con el tiempo, al ver el paso de las estaciones, comprendió que la vida exige paciencia para cambiar y crecer. A medida que la primavera se acercaba, sintió que algo en su interior también cambiaba: una sensación de preparación y de fuerza que lo ayudaba a seguir adelante. La espera, aquella que a veces desespera, se convirtió en elemental enseñanza.`,
+
+`Página 5: En una tarde plácida, el patito se encontró con un grupo de cisnes majestuosos que descansaban en el agua. Los observó desde la distancia, admirando la elegancia de sus movimientos. Los cisnes, a su vez, notaron al pequeño y no lo rechazaron con crueldad; lo miraron con medida, como quien percibe una historia semejante a la suya. Uno de ellos se acercó con suavidad y le permitió descansar cerca de su ala: no hubo burlas, solo la serenidad que emana de quienes han vivido. Aquella cercanía despertó en el patito una mezcla de emoción y temor, pero también la intuición de que quizá su destino fuera otro del que imaginaba.`,
+
+`Página 6: Con los días, su plumaje comenzó a transformarse; lo que antes parecía diferente tomó textura y brillo. Descubrió que la diferencia podía volverse hermosura. En el agua, su reflejo ya no le mostraba la figura tímida y torpe de antes, sino un cuerpo que se movía con gracia. Los demás animales que alguna vez lo rechazaron miraban ahora con asombro y, en algunos casos, con admiración. El patito ya no buscaba aprobación externa, porque había encontrado un lugar donde podía existir sin miedo. El viaje había forjado su carácter y la paciencia lo había recompensado con una nueva forma de ser.`,
+
+`Página 7: Con la llegada del verano, el patito, ahora casi un cisne joven, se aventuró a volar en sueños y, con sorpresa, descubrió sus alas respondían con fuerza. Los ejercicios diarios en el lago, la natación y las largas horas de observación le habían dado habilidades que jamás creyó posibles. Comprendió que su transformación no fue un acto súbito, sino un proceso de aprendizaje y abrazar quien era. Al reunirse con otros cisnes, no buscó imponerse; su humildad le permitió entablar amistades genuinas. Los recuerdos de la granja y de las humillaciones se tornaron en lecciones que compartía con otros animales jóvenes, enseñando la importancia de la paciencia y el amor propio.`,
+
+`Página 8: Con el tiempo, el cisne visitó la antigua granja y vio que algunas actitudes habían cambiado: donde antes hubo burlas, ahora había respeto o, al menos, silencio. No anhelaba venganza ni reproches, solo deseaba que otros aprendieran que la diferencia puede ser una riqueza. Contó su historia a quienes quisieran escucharla, sobre el cansancio que trae la soledad y la esperanza que persiste si se cree en uno mismo. Los niños que una vez lo señalaron escucharon atentos y, en algunos, nació la curiosidad de comprender a quienes parecen distintos. Así, la semilla del cambio se fue sembrando.`,
+
+`Página 9: El patito, convertido ya en un cisne con plumas blancas y movimientos serenos, se convirtió en símbolo de resiliencia. Sus encuentros con otros animales le enseñaron que el mundo es amplio y que quienes antes se creían distintos, también pueden hallar su lugar. Enseñó a los jóvenes polluelos que la paciencia y el trabajo personal valen más que la aprobación inmediata. Sus palabras resonaban con ternura y experiencia; así, quien escuchaba podía sentir que la diferencia no es error, sino posibilidad. La granja, poco a poco, aprendió a apreciar la diversidad en sus formas más sencillas.`,
+
+`Página 10: La historia culmina con una imagen serena: el cisne nadando bajo la luz del atardecer, reflejando en el agua su propia belleza. Ya no había rastro de inseguridad; la confianza brotaba de su interior. Los que antes dudaron ahora reconocen la fuerza de quien supo transformarse sin perder la esencia. La lección queda clara para los lectores: cada ser tiene un proceso, y con paciencia, valor y apoyo, puede alcanzar su plenitud. El Patito Feo ya no es una pena, sino un canto a la esperanza; un recordatorio de que el respeto y la empatía pueden cambiar vidas.`
+    ]
+  }
+};
+
+// modal controls
+const modal = document.getElementById('modal');
+const tituloModal = document.getElementById('tituloModal');
+const contenidoText = document.getElementById('contenidoText');
+const paginaInd = document.getElementById('paginaInd');
+
+function openBook(id) {
+  const book = books[id];
+  if (!book) return;
+  currentBook = id;
+  bookPages = book.pages;
+  currentPage = 1;
+  tituloModal.textContent = book.title;
+  showPage();
+  modal.style.display = 'flex';
+  // prevent background scroll
+  document.body.style.overflow = 'hidden';
+}
+
+function showPage() {
+  if (!bookPages || !bookPages.length) return;
+  contenidoText.textContent = bookPages[currentPage - 1];
+  paginaInd.textContent = `Página ${currentPage} / ${bookPages.length}`;
+  // Scroll to top of modal content
+  document.querySelector('.modal-content').scrollTop = 0;
+}
+
+function nextPage() {
+  if (!bookPages) return;
+  if (currentPage < bookPages.length) {
+    currentPage++;
+    showPage();
+  }
+}
+
+function prevPage() {
+  if (!bookPages) return;
+  if (currentPage > 1) {
+    currentPage--;
+    showPage();
+  }
+}
+
+function closeBook() {
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+</script>
+</body>
+</html>

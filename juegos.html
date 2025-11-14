@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juegos</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="icon" href="leoncio.png">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      text-align: center;
+      padding: 30px 15px;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 2.4em;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.1em;
+      color: #ddd;
+      margin-bottom: 30px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .juegos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      animation: fadeIn 1.5s ease;
+    }
+
+    .juego {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 15px;
+      width: 180px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+    }
+
+    .juego:hover {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .juego img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .juego h3 {
+      font-size: 1em;
+      margin-bottom: 5px;
+    }
+
+    .juego p {
+      font-size: 0.9em;
+      color: #ccc;
+    }
+
+    /* Botón volver pequeño */
+    .volver {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 8px 16px;
+      background: #4caf50;
+      color: white;
+      text-decoration: none;
+      border-radius: 15px;
+      font-size: 0.9em;
+      font-weight: bold;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+      transition: 0.3s;
+    }
+
+    .volver:hover {
+      background: #43a047;
+      transform: scale(1.08);
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎮 Juegos</h1>
+  <p>Bienvenido a la sección de <strong>Juegos</strong>. ¡Diviértete con tus favoritos!</p>
+
+  <div class="juegos">
+    <div class="juego" onclick="window.location.href='memoria.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/861/861512.png" alt="Memoria">
+      <h3>Juego de Memoria 🎲</h3>
+      <p>Entrena tu mente y mejora tu concentración.</p>
+    </div>
+
+    <div class="juego" onclick="window.location.href='trivia.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/2303/2303986.png" alt="Trivia">
+      <h3>Trivia 🧠</h3>
+      <p>Responde preguntas y demuestra tus conocimientos.</p>
+    </div>
+
+    <div class="juego" onclick="window.location.href='math.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png" alt="Matemáticas">
+      <h3>Matemáticas Rápidas 🧮</h3>
+      <p>Resuelve operaciones antes de que acabe el tiempo.</p>
+    </div>
+
+    <div class="juego" onclick="window.location.href='cps.html'">
+      <img src="https://cdn-icons-png.flaticon.com/512/1997/1997566.png" alt="Clicks">
+      <h3>Clicks por Segundo 🖱️</h3>
+      <p>Pon a prueba tu velocidad de clics.</p>
+    </div>
+  </div>
+
+  <a href="laptop.html" class="volver">⬅ Volver</a>
+</body>
+</html>
